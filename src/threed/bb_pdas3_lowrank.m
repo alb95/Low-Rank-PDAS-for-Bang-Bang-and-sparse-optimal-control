@@ -120,7 +120,7 @@ function [C, U] = split_basis(Xh, r_f)
 n = size(Xh, 1);
 [V, s, W] = svd(Xh(r_f+1:end, :), 'econ'); s = diag(s);
 r2 = nnz(s > 1e-12*max([s(:); norm(Xh(1:r_f, :))]));
-C = [Xh(1:r_f, :); s(1:r2).*W(:, 1:r2)'];
+C = [Xh(1:r_f, :); diag(s(1:r2))*W(:, 1:r2)'];       % r2 = 0 if r_f = n
 U = bb_sine_tr([eye(n, r_f), [zeros(r_f, r2); V(:, 1:r2)]]);
 end
 
